@@ -1,0 +1,56 @@
+#include <stdio.h>
+#include <string.h>
+
+struct Movie {
+    int id;
+    char name[50];
+    float rating;
+};
+
+int main() {
+    struct Movie m[6] = {
+        {101, "Inception", 8.8},
+        {102, "Interstellar", 8.6},
+        {103, "The Dark Knight", 9.0},
+        {104, "Avatar", 7.8},
+        {105, "Titanic", 7.9},
+        {106, "Joker", 8.4}
+    };
+
+    int n = 6;
+    
+    // Sorting movies by rating (high to low)
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (m[j].rating < m[j + 1].rating) {
+                struct Movie temp = m[j];
+                m[j] = m[j + 1];
+                m[j + 1] = temp;
+            }
+        }
+    }
+
+    printf("\nMovies Sorted by Rating (High to Low):\n");
+    for (int i = 0; i < n; i++) {
+        printf("ID: %d | Name: %s | Rating: %.1f\n", m[i].id, m[i].name, m[i].rating);
+    }
+
+    float searchRating;
+    printf("\nEnter a rating to search movies (>= rating): ");
+    scanf("%f", &searchRating);
+
+    int found = 0;
+    printf("\nMovies with rating >= %.1f:\n", searchRating);
+    for (int i = 0; i < n; i++) {
+        if (m[i].rating >= searchRating) {
+            printf("ID: %d | Name: %s | Rating: %.1f\n", m[i].id, m[i].name, m[i].rating);
+            found = 1;
+        }
+    }
+
+    if (!found) {
+        printf("No movies found with rating >= %.1f\n", searchRating);
+    }
+
+    return 0;
+}
